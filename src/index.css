@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-forest: #163B2D;
+  --color-botanical: #426B4F;
+  --color-ivory: #F7F5EC;
+  --color-sage: #C7D5C0;
+  --color-floral: #DDA8A8;
+  --color-earth: #92745B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F7F5EC;
+    color: #163B2D;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Custom subtle topographic texture */
+.topo-pattern {
+  background-image: radial-gradient(circle at 20% 25%, rgba(66, 107, 79, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(146, 116, 91, 0.06) 0%, transparent 45%);
+}
+
+/* Immersive Himalayan animations */
+@keyframes mistDrift {
+  0% {
+    transform: translateX(-4%) translateY(0px) scale(1.04);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translateX(4%) translateY(-8px) scale(1.08);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateX(-4%) translateY(0px) scale(1.04);
+    opacity: 0.42;
+  }
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(-1.4deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(1.4deg) translateY(-3px);
+  }
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.7;
+  }
+  75% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-70px) translateX(18px);
+    opacity: 0;
+  }
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes eqBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-mist {
+  animation: mistDrift 18s ease-in-out infinite;
+}
+
+.animate-sway {
+  animation: gentleSway 6.5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-particle {
+  animation: floatParticle 9s ease-in-out infinite;
+}
+
+.animate-page-in {
+  animation: pageFadeIn 0.45s ease-out both;
+}
+
+.animate-eq {
+  animation: eqBar 1.1s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-mist,
+  .animate-sway,
+  .animate-particle,
+  .animate-page-in,
+  .animate-eq {
+    animation: none !important;
+  }
+}
+
+/* Leaflet overrides for botanical aesthetic */
+.leaflet-container {
+  font-family: var(--font-sans) !important;
+  background: #e9ece3 !important;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  background-color: #F7F5EC !important;
+  color: #163B2D !important;
+  border: 1px solid #C7D5C0 !important;
+  box-shadow: 0 12px 30px -8px rgba(22, 59, 45, 0.22) !important;
+}
+
+.leaflet-popup-tip {
+  background-color: #F7F5EC !important;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F5EC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C7D5C0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #426B4F;
+}
